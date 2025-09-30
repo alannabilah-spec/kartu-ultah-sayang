@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kartu Ucapan Ulang Tahun</title>
+    <!-- Memuat Tailwind CSS untuk styling yang cepat dan responsif -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        /* Menggunakan font Inter sebagai standar */
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;700;900&display=swap');
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #fce7f3; /* Pink sangat muda (Latar belakang lembut) */
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+            overflow: hidden; /* Menyembunyikan scrollbar jika tidak perlu */
+        }
+
+        /* Container utama kartu */
+        .card-container {
+            perspective: 1000px; /* Jarak pandang untuk efek 3D flip */
+            width: 320px;
+            height: 450px;
+            cursor: pointer;
+            transition: transform 0.8s ease-in-out;
+            position: relative;
+        }
+
+        /* Bagian "depan" kartu yang terlihat sebelum dibuka */
+        .card-front, .card-back {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            backface-visibility: hidden;
+            border-radius: 20px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            transition: transform 0.8s ease-in-out;
+            /* Tema Pink/Rose */
+            border: 4px solid #e11d48; /* Rose-600 (Pink Merah Tua) */
+        }
+
+        .card-front {
+            background-color: #fef3f4; /* Very Light Rose/Pink (Warna cover lembut) */
+            color: #9d174d; /* Rose-800 (Deep Burgundy untuk tulisan) */
+            z-index: 2;
+            transform: rotateY(0deg);
+        }
+
+        /* Gaya saat kartu terbuka (ter-flip) */
+        .card-container.open .card-front {
+            transform: rotateY(-180deg);
+        }
+
+        .card-back {
+            background-color: #e11d48; /* Rose-600 (Warna isi dalam) */
+            color: #ffffff; /* Putih untuk tulisan */
+            transform: rotateY(180deg);
+            padding: 20px;
+            box-sizing: border-box;
+            z-index: 1;
+            justify-content: flex-start; 
+            overflow-y: auto;
+        }
+
+        /* Gaya saat kartu terbuka (ter-flip) */
+        .card-container.open .card-back {
+            transform: rotateY(0deg);
+        }
+
+        /* Animasi konfeti sederhana */
+        .confetti {
+            position: absolute;
+            width: 10px;
+            height: 10px;
+            background-color: #fff;
+            opacity: 0;
+            pointer-events: none;
+            border-radius: 50%;
+            transition: all 0.5s ease-out;
+        }
+
+        /* Responsif untuk layar kecil */
+        @media (max-width: 640px) {
+            .card-container {
+                width: 90%;
+                height: 400px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Kontainer Kartu -->
+    <div id="birthdayCard" class="card-container">
+        
+        <!-- Sisi Depan Kartu (Tertutup) -->
+        <div class="card-front">
+            <!-- Icon Bintang (diubah warnanya menjadi emas/gold) -->
+            <svg xmlns="http://www.w3.org/2000/svg" class="h-16 w-16 mb-4 text-[#fcd34d]" viewBox="0 0 20 20" fill="currentColor">
+              <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.817 2.046a1 1 0 00-.363 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.817-2.046a1 1 0 00-1.175 0l-2.817 2.046c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.02 8.719c-.783-.57-.381-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z" />
+            </svg>
+            <h1 class="text-3xl md:text-5xl font-extrabold mb-2 uppercase tracking-wider">UNTUK CINTAKU</h1>
+            <p class="text-lg md:text-xl font-medium mt-4 p-2 bg-pink-100 rounded-lg shadow-md">
+                ❤️ Buka dengan Senyuman! 😊
+            </p>
+        </div>
+
+        <!-- Sisi Belakang Kartu (Isi Ucapan) -->
+        <div class="card-back">
+            <h2 class="text-3xl font-black mb-6 border-b-2 pb-2 w-full">Untuk Dede: Auliya Nur Hanifah</h2>
+            <p class="text-xl leading-relaxed text-justify mb-6">
+                Selamat ulang tahun yang ke-19! Semoga hari ini dipenuhi dengan kebahagiaan, tawa, dan semua hal baik dari yang kecil sampai yang besar yang pantas dede dapatkan. 
+                <br><br>
+                Maaf yaa bubayii belum banyak bisa ngasih kebahagiaan untuk dede, tapi yang pasti bayi akan selalu memperjuangan semua kebahagiaan itu untuk dede untuk kita
+                <br><br>
+                Dede adalah salah satu hadiah terindah yang tuhan berikan ke bubayii. Semangat terus raih semua mimpi dede, dan jangan pernah berhenti menjadi orang hebat yang cantik. Semoga tahun ini membawa kesuksesan, kesehatan, dan rasa cinta yang selalu tumbuh setiap waktunya!
+                <br><br>
+                Dari hati yang tulus,<br>
+                Bubayi alias Aal alias Alan Bagoes Putra alias CUAMI, I LOVE UUUUUUU <3
+            </p>
+            <div class="mt-auto text-sm opacity-80">
+                &copy; Kartu Digital Spesial
+            </div>
+        </div>
+
+    </div>
+    
+    <!-- Area Konfeti -->
+    <div id="confetti-area" class="fixed inset-0 pointer-events-none z-10"></div>
+
+    <script>
+        const card = document.getElementById('birthdayCard');
+        const confettiArea = document.getElementById('confetti-area');
+
+        // Tambahkan event listener untuk membalik kartu saat diklik
+        card.addEventListener('click', function() {
+            // Toggle class 'open' untuk memicu transisi flip
+            card.classList.toggle('open');
+
+            // Cek apakah kartu baru saja dibuka
+            if (card.classList.contains('open')) {
+                // Panggil fungsi konfeti saat kartu terbuka
+                launchConfetti();
+            }
+        });
+
+        // Fungsi untuk meluncurkan konfeti
+        function launchConfetti() {
+            // Hentikan dan hapus konfeti yang ada sebelum membuat yang baru
+            confettiArea.innerHTML = ''; 
+
+            // Warna konfeti diubah menjadi tema Pink, Rose, dan Gold
+            const colors = ['#f43f5e', '#e11d48', '#fecaca', '#fcd34d', '#be185d']; // Rose, Deep Rose, Light Pink, Gold, Burgundy
+            const numConfetti = 50;
+
+            for (let i = 0; i < numConfetti; i++) {
+                const c = document.createElement('div');
+                c.className = 'confetti';
+                
+                // Posisi awal konfeti di tengah kartu
+                const startX = card.offsetLeft + card.offsetWidth / 2;
+                const startY = card.offsetTop + card.offsetHeight / 2;
+                
+                c.style.left = `${startX}px`;
+                c.style.top = `${startY}px`;
+                c.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+                
+                confettiArea.appendChild(c);
+
+                // Atur animasi (posisi acak dan rotasi)
+                const endX = Math.random() * window.innerWidth;
+                const endY = Math.random() * window.innerHeight * 0.9;
+                const duration = 1.5 + Math.random(); // Durasi acak 1.5s - 2.5s
+                const delay = Math.random() * 0.5; // Jeda acak 0s - 0.5s
+
+                setTimeout(() => {
+                    c.style.transition = `left ${duration}s ease-out, top ${duration}s ease-out, opacity 0.3s ease-in, transform ${duration}s ease-out`;
+                    c.style.opacity = 1;
+                    c.style.left = `${endX}px`;
+                    c.style.top = `${endY}px`;
+                    c.style.transform = `rotate(${Math.random() * 360}deg) scale(${0.5 + Math.random() * 0.5})`; // Rotasi dan ukuran acak
+                }, delay * 1000);
+
+                // Hapus konfeti setelah animasi selesai
+                setTimeout(() => {
+                    c.remove();
+                }, (duration + delay) * 1000);
+            }
+        }
+    </script>
+</body>
+</html>
